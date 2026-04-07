@@ -29,4 +29,4 @@ Note: Move the image (input) to the project's path.
 
 ## 5. For each algorithm:
 
-Export this repository or copy+paste the desired algorithm into your project's Source iles > main.c
+Export this repository or copy+paste the desired algorithm into your project's Source files > main.c
