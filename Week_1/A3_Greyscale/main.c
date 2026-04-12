@@ -23,18 +23,16 @@ int main(int argc, char **argv) {
     cvShowImage(argv[1], Img);
     cvWaitKey(0);
     
-    // 1. Create a 256x256 image with 1 single channel (Grayscale)
+    // 256x256 image with 1  channel (Grayscale)
     IplImage* ImgGray = cvCreateImage(cvSize(256, 256), IPL_DEPTH_8U, 1);
 
     int row, col;
 
     for (row = 0; row < ImgGray->height; row++) {
-        // 2. Get the pointer to the start of the row
         unsigned char *pRow = (unsigned char *)ImgGray->imageData + row * ImgGray->widthStep;
 
         for (col = 0; col < ImgGray->width; col++) {
-            // 3. Set the pixel value equal to the row index
-            // Since it's 1 channel, we just assign the value once and move the pointer once
+            // se pixel value equal to row index (since it's 1 channel, we assign the value once and move the pointer once, we're not dealing with BGR)
             *pRow++ = (unsigned char)row;
         }
     }
