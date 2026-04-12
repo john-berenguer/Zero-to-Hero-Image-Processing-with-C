@@ -28,23 +28,22 @@ int main(int argc, char **argv) {
     int row, col;
 
     for (row = 0; row < Img->height; row++) {
-        // Pointer to the current row in the original image
+
         unsigned char *pSrc = (unsigned char *)Img->imageData + row * Img->widthStep;
-        unsigned char *pDest;
+        unsigned char *pDest; // must change destination pointer (swap halves); in OpenCV the upper half starts at (0,0)
 
-        if (row < midpoint) {
-            // Top half of Src goes to the Bottom half of Dest
-            pDest = (unsigned char *)ImgSwap->imageData + (row + midpoint) * ImgSwap->widthStep;
+        if (row < midpoint) { // if in the upper half
+            pDest = (unsigned char *)ImgSwap->imageData + (row + midpoint) * ImgSwap->widthStep; // transfer to lower half
         } else {
-            // Bottom half of Src goes to the Top half of Dest
-            pDest = (unsigned char *)ImgSwap->imageData + (row - midpoint) * ImgSwap->widthStep;
+            pDest = (unsigned char *)ImgSwap->imageData + (row - midpoint) * ImgSwap->widthStep; // else tranfer lower to upper
         }
 
-        // Copy the entire row pixel by pixel (or using memcpy for speed)
-        for (col = 0; col < Img->width * 3; col++) {
-        pDest[col] = pSrc[col];
+        for (col = 0; col < Img->width; col++) {
+            *pDest++ = *pSrc++; // Copy Blue
+            *pDest++ = *pSrc++; // Copy Green
+            *pDest++ = *pSrc++; // Copy Red        
         }
-    }
+    }    
 
     
     cvNamedWindow("Swapped Image", CV_WINDOW_AUTOSIZE);
