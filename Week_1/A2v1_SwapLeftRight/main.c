@@ -22,33 +22,13 @@ int main(int argc, char **argv) {
     cvNamedWindow(argv[1],  CV_WINDOW_AUTOSIZE);
     cvShowImage(argv[1], Img);
     cvWaitKey(0);
-    
-    IplImage* ImgSwap = cvCreateImage(cvSize(Img->width, Img->height), IPL_DEPTH_8U, 3);
-    int midpoint = Img->height / 2;
-    int row, col;
-
-    for (row = 0; row < Img->height; row++) {
-
-        unsigned char *pSrc = (unsigned char *)Img->imageData + row * Img->widthStep;
-        unsigned char *pDest; // must change destination pointer (swap halves); in OpenCV the upper half starts at (0,0)
-
-        if (row < midpoint) { // if in the upper half
-            pDest = (unsigned char *)ImgSwap->imageData + (row + midpoint) * ImgSwap->widthStep; // transfer to lower half
-        } else {
-            pDest = (unsigned char *)ImgSwap->imageData + (row - midpoint) * ImgSwap->widthStep; // else tranfer lower to upper
-        }
-
-        for (col = 0; col < Img->width; col++) {
-            *pDest++ = *pSrc++; // Copy Blue
-            *pDest++ = *pSrc++; // Copy Green
-            *pDest++ = *pSrc++; // Copy Red        
-        }
-    }    
 
     IplImage* ImgHorizSwap = cvCreateImage(cvSize(Img->width, Img->height), IPL_DEPTH_8U, 3);
     
-    midpoint = Img->width / 2; // midpoint is now based on WIDTH
+    int midpoint = Img->width / 2; // midpoint is now based on WIDTH
 
+    int row, col;
+    
     for (row = 0; row < Img->height; row++) {
         
         unsigned char *pSrc = (unsigned char *)Img->imageData + row * Img->widthStep;
